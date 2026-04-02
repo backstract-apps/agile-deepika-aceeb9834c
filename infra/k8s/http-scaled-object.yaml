@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agile-deepika-aceeb9834c-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-a78a76-coll-e1b068e678bf4cbd82636ba462796d5b/ # e.g. /infallible-naveen-... agile-deepika-aceeb9834c/
+  scaleTargetRef:
+    name: agile-deepika-aceeb9834c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agile-deepika-aceeb9834c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
